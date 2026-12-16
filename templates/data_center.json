@@ -1,0 +1,97 @@
+{
+  "name": "data_center",
+  "label": "Data center long-lead equipment",
+  "capacity_column": "mw",
+  "capacity_unit": "MW",
+  "milestone_default": "Energization",
+  "value_per_capacity_day_default": 7890,
+  "value_note": "about $7,890 per MW per day, from $14.2M a month on a 60 MW site (STL Partners)",
+  "install_days": {
+    "Power transformer": 70,
+    "MV switchgear": 49,
+    "LV switchgear": 35,
+    "Generator": 35,
+    "Chiller": 42,
+    "UPS": 28,
+    "Utility interconnection": 0
+  },
+  "install_days_default": 35,
+  "suppliers": {
+    "Kessler Transformers": {"mean": 28, "sd": 24},
+    "Northfield Electric": {"mean": 18, "sd": 14},
+    "Harlow Controls": {"mean": 6, "sd": 8},
+    "Apex Power Systems": {"mean": 8, "sd": 9},
+    "Polar Cooling": {"mean": 12, "sd": 10},
+    "Vertex UPS": {"mean": 4, "sd": 6},
+    "Midstate Utility": {"mean": 0, "sd": 18}
+  },
+  "supplier_default": {"mean": 14, "sd": 14},
+  "routes": [
+    {"match": "durban", "mean": 62, "sd": 14, "label": "Ocean to Durban with customs and inland haul"},
+    {"match": "ocean", "mean": 38, "sd": 8, "label": "Ocean freight"},
+    {"match": "utility", "mean": 0, "sd": 0, "label": "Utility work, no transit"}
+  ],
+  "route_default": {"mean": 5, "sd": 2, "label": "Truck"},
+  "fixes": [
+    {
+      "kind": "Temporary power",
+      "when": {"types": ["Utility interconnection"]},
+      "exclusive": true,
+      "cost": {"per_capacity": 45000},
+      "effect": {"cap_late": 28},
+      "title": "Rent temporary generation to energize {site_name} before the utility feed",
+      "note": "Mobile gas turbines bridge the gap; site can energize about 4 weeks after the planned date at the latest.",
+      "confidence": "dates",
+      "change_if": "If the utility confirms an earlier feed date, or if temporary generation cannot be permitted at the site."
+    },
+    {
+      "kind": "Air freight",
+      "when": {"min_transit_mean": 20},
+      "cost": {"by_type": {"MV switchgear": 240000, "LV switchgear": 70000, "UPS": 45000, "Chiller": 160000}},
+      "effect": {"transit": {"mean": 7, "sd": 2}},
+      "title": "Air-freight {item_id} ({item_type})",
+      "note": "Cuts transit from about {transit_mean} days to about 7.",
+      "confidence": "benchmark",
+      "change_if": "If the item can ship by sea and still arrive before its need-by date, or if air freight quotes rise above the exposure removed."
+    },
+    {
+      "kind": "Factory expedite",
+      "when": {"min_slip_mean": 10},
+      "cost": {"pct_price": 0.08},
+      "effect": {"slip_scale": {"mean": 0.5, "sd": 0.7}},
+      "title": "Pay to expedite {item_id} at the factory",
+      "note": "Premium of about 8% of the order price; halves the expected factory slip.",
+      "confidence": "benchmark",
+      "change_if": "If the factory cannot confirm the expedited slot in writing, or if another item at the site becomes later still."
+    },
+    {
+      "kind": "Broker unit",
+      "when": {"types": ["MV switchgear", "Power transformer"]},
+      "cost": {"pct_price": 0.45},
+      "effect": {"fixed_lead": {"by_type": {"MV switchgear": 90, "Power transformer": 150}, "add_transit": true, "sd": 12}},
+      "title": "Buy an in-stock or refurbished unit to replace {item_id}",
+      "note": "Broker unit at a premium of about 45%; arrives in about {lead_days} days.",
+      "confidence": "benchmark",
+      "change_if": "If no unit with a matching rating passes inspection, or if the original order recovers its date."
+    },
+    {
+      "kind": "Resequence",
+      "when": {"types": ["MV switchgear", "Power transformer"]},
+      "cost": {"fixed": 250000},
+      "effect": {"need_shift": 14},
+      "title": "Resequence commissioning to need {item_id} 14 days later",
+      "note": "Overtime crews and parallel testing shorten the work after arrival by 14 days.",
+      "confidence": "benchmark",
+      "change_if": "If the commissioning team cannot run tests in parallel, or if the item arrives on time anyway."
+    },
+    {
+      "kind": "Transfer",
+      "transfer": {"min_gap_days": 14, "extra_days": 7, "delivered_lead_days": 21, "delivered_sd": 3, "exclude_types": ["Utility interconnection"]},
+      "cost": {"fixed": 85000},
+      "title": "Move {donor_id} from {donor_site} to {site_name}; {donor_site} takes {item_id}'s shipment",
+      "note": "Haul, rigging and re-inspection about $85K; both sites are re-simulated.",
+      "confidence": "dates",
+      "change_if": "If the donor site's own milestone is pulled forward so it needs the unit first, or if the unit fails re-inspection after the move."
+    }
+  ]
+}

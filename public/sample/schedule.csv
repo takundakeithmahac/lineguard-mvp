@@ -1,0 +1,4 @@
+site_id,site_name,location,mw,milestone,milestone_date,value_per_day_usd
+S1,Site 1,"Reno, NV",60,Energization,2027-04-01,473000
+S2,Site 2,"Columbus, OH",40,Energization,2027-05-15,316000
+S3,Site 3,"Johannesburg, ZA",20,Energization,2027-06-01,158000

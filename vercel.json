@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/audit.py": {
+      "includeFiles": "{lineguard/**,templates/**}",
+      "maxDuration": 60
+    }
+  }
+}

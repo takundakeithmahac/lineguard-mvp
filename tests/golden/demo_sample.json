@@ -1,0 +1,757 @@
+{
+ "seed": 7,
+ "runs": 4000,
+ "total_before": 49946132.45587318,
+ "total_after": 20053735.735715013,
+ "sites": [
+  {
+   "id": "S1",
+   "exposure": 15746072.894010004,
+   "p50": 32.33120149374372,
+   "p80": 44.56633916764622,
+   "prob_late": 1,
+   "setter": "S1-SWG-A",
+   "setter_share": 0.63825
+  },
+  {
+   "id": "S2",
+   "exposure": 24089318.655440584,
+   "p50": 70.92405031401358,
+   "p80": 87.04748668784305,
+   "prob_late": 1,
+   "setter": "S2-UTIL",
+   "setter_share": 0.999
+  },
+  {
+   "id": "S3",
+   "exposure": 10110740.906422582,
+   "p50": 62.41333926683001,
+   "p80": 85.42277780837685,
+   "prob_late": 1,
+   "setter": "S3-MPT-1",
+   "setter_share": 0.89075
+  }
+ ],
+ "radar": [
+  {
+   "id": "S2-UTIL",
+   "prob_late": 1,
+   "late50": 70.90799202824564,
+   "late80": 87.04748668784305,
+   "marginal": 22249899.52772637
+  },
+  {
+   "id": "S1-SWG-A",
+   "prob_late": 1,
+   "late50": 26.952792581043468,
+   "late80": 38.61930767743979,
+   "marginal": 6120985.914393425
+  },
+  {
+   "id": "S3-MPT-1",
+   "prob_late": 0.9975,
+   "late50": 62.26778979872324,
+   "late80": 85.42277780837685,
+   "marginal": 6029371.386688463
+  },
+  {
+   "id": "S1-MPT-1",
+   "prob_late": 0.54375,
+   "late50": 2.8280447520010057,
+   "late80": 24.99129586631534,
+   "marginal": 1324434.9623066783
+  },
+  {
+   "id": "S1-MPT-2",
+   "prob_late": 0.5525,
+   "late50": 3.396846395000466,
+   "late80": 24.8286900649,
+   "marginal": 1209467.2315223068
+  },
+  {
+   "id": "S3-CHL-1",
+   "prob_late": 0.81475,
+   "late50": 14.718595337431907,
+   "late80": 28.604247538314667,
+   "marginal": 82792.40620609373
+  },
+  {
+   "id": "S3-CHL-2",
+   "prob_late": 0.8085,
+   "late50": 15.270174298311758,
+   "late80": 29.83353241327859,
+   "marginal": 82725.08813370764
+  },
+  {
+   "id": "S1-SWG-B",
+   "prob_late": 0.15775,
+   "late50": -14.286906690373144,
+   "late80": -2.366760271623207,
+   "marginal": 18553.0043553859
+  },
+  {
+   "id": "S3-SWG-A",
+   "prob_late": 0.337,
+   "late50": -8.530119043578452,
+   "late80": 8.661355317530251,
+   "marginal": 12677.736668974161
+  },
+  {
+   "id": "S2-MPT-1",
+   "prob_late": 0.345,
+   "late50": -9.811652968986891,
+   "late80": 11.911474129847193,
+   "marginal": 1456.3699110150337
+  },
+  {
+   "id": "S3-GEN-2",
+   "prob_late": 0.053,
+   "late50": -26.769634791911812,
+   "late80": -12.885842959509318,
+   "marginal": 553.3869518637657
+  },
+  {
+   "id": "S3-GEN-1",
+   "prob_late": 0.05275,
+   "late50": -26.404541442374466,
+   "late80": -12.611230090547906,
+   "marginal": 0
+  },
+  {
+   "id": "S3-LVS-1",
+   "prob_late": 0.017,
+   "late50": -33.90519217104884,
+   "late80": -21.033580936073122,
+   "marginal": 0
+  },
+  {
+   "id": "S1-LVS-1",
+   "prob_late": 0,
+   "late50": -35.06591753437897,
+   "late80": -28.101496348135697,
+   "marginal": 0
+  },
+  {
+   "id": "S1-LVS-2",
+   "prob_late": 0,
+   "late50": -34.76760591375569,
+   "late80": -27.823749948965997,
+   "marginal": 0
+  },
+  {
+   "id": "S1-GEN-1",
+   "prob_late": 0,
+   "late50": -37.75080824766337,
+   "late80": -30.04652651941069,
+   "marginal": 0
+  },
+  {
+   "id": "S1-GEN-2",
+   "prob_late": 0,
+   "late50": -37.9181531902359,
+   "late80": -30.176513150236133,
+   "marginal": 0
+  },
+  {
+   "id": "S1-GEN-3",
+   "prob_late": 0,
+   "late50": -37.96609263497521,
+   "late80": -30.405594348398154,
+   "marginal": 0
+  },
+  {
+   "id": "S1-GEN-4",
+   "prob_late": 0,
+   "late50": -38.01150804664212,
+   "late80": -30.034452497566235,
+   "marginal": 0
+  },
+  {
+   "id": "S1-CHL-1",
+   "prob_late": 0,
+   "late50": -42.7238262460487,
+   "late80": -34.356956402589276,
+   "marginal": 0
+  },
+  {
+   "id": "S1-CHL-2",
+   "prob_late": 0,
+   "late50": -42.96297081591911,
+   "late80": -34.359537997959706,
+   "marginal": 0
+  },
+  {
+   "id": "S1-CHL-3",
+   "prob_late": 0,
+   "late50": -42.71009493893507,
+   "late80": -34.228713800246624,
+   "marginal": 0
+  },
+  {
+   "id": "S1-UPS-1",
+   "prob_late": 0,
+   "late50": -33.89671857549183,
+   "late80": -28.488152410100156,
+   "marginal": 0
+  },
+  {
+   "id": "S1-UPS-2",
+   "prob_late": 0,
+   "late50": -33.7648538215326,
+   "late80": -28.415201601372246,
+   "marginal": 0
+  },
+  {
+   "id": "S2-SWG-A",
+   "prob_late": 0,
+   "late50": -158,
+   "late80": -158,
+   "marginal": 0
+  },
+  {
+   "id": "S2-LVS-1",
+   "prob_late": 0,
+   "late50": -56.78439918129152,
+   "late80": -49.99940605193842,
+   "marginal": 0
+  },
+  {
+   "id": "S2-GEN-1",
+   "prob_late": 0,
+   "late50": -40.947091760273906,
+   "late80": -33.23759509998854,
+   "marginal": 0
+  },
+  {
+   "id": "S2-GEN-2",
+   "prob_late": 0,
+   "late50": -41.25356307602124,
+   "late80": -33.62911963416627,
+   "marginal": 0
+  },
+  {
+   "id": "S2-GEN-3",
+   "prob_late": 0,
+   "late50": -41.008315862349264,
+   "late80": -32.97381172437963,
+   "marginal": 0
+  },
+  {
+   "id": "S2-CHL-1",
+   "prob_late": 0,
+   "late50": -43.93402788650201,
+   "late80": -35.302114196583716,
+   "marginal": 0
+  },
+  {
+   "id": "S2-CHL-2",
+   "prob_late": 0,
+   "late50": -43.911205586595315,
+   "late80": -35.32543842615269,
+   "marginal": 0
+  },
+  {
+   "id": "S2-UPS-1",
+   "prob_late": 0,
+   "late50": -46.87545354288886,
+   "late80": -41.76608255771862,
+   "marginal": 0
+  },
+  {
+   "id": "S3-UPS-1",
+   "prob_late": 0,
+   "late50": -40.9430668674795,
+   "late80": -35.3166255144788,
+   "marginal": 0
+  }
+ ],
+ "ranked": [
+  {
+   "kind": "Transfer",
+   "title": "Move S2-SWG-A from Site 2 to Site 1; Site 2 takes S1-SWG-A's shipment",
+   "cost": 85000,
+   "removed": 6120985.914393425,
+   "rvd": 72.01159899286382
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S1-SWG-A at the factory",
+   "cost": 152000,
+   "removed": 2812596.465272367,
+   "rvd": 18.503924113633992
+  },
+  {
+   "kind": "Resequence",
+   "title": "Resequence commissioning to need S1-SWG-A 14 days later",
+   "cost": 250000,
+   "removed": 3444226.39138335,
+   "rvd": 13.776905565533399
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S3-MPT-1 at the factory",
+   "cost": 208000,
+   "removed": 2093100.7471412942,
+   "rvd": 10.062984361256222
+  },
+  {
+   "kind": "Temporary power",
+   "title": "Rent temporary generation to energize Site 2 before the utility feed",
+   "cost": 1800000,
+   "removed": 15045483.133561313,
+   "rvd": 8.358601740867396
+  },
+  {
+   "kind": "Resequence",
+   "title": "Resequence commissioning to need S3-MPT-1 14 days later",
+   "cost": 250000,
+   "removed": 1855788.4310228452,
+   "rvd": 7.423153724091381
+  },
+  {
+   "kind": "Broker unit",
+   "title": "Buy an in-stock or refurbished unit to replace S1-SWG-A",
+   "cost": 855000,
+   "removed": 5784097.090667158,
+   "rvd": 6.765025837037612
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S1-MPT-1 at the factory",
+   "cost": 336000,
+   "removed": 1135388.8911244571,
+   "rvd": 3.3791336045370746
+  },
+  {
+   "kind": "Resequence",
+   "title": "Resequence commissioning to need S1-MPT-1 14 days later",
+   "cost": 250000,
+   "removed": 807476.710165143,
+   "rvd": 3.229906840660572
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S1-MPT-2 at the factory",
+   "cost": 336000,
+   "removed": 1071562.2795182616,
+   "rvd": 3.189173450947207
+  },
+  {
+   "kind": "Resequence",
+   "title": "Resequence commissioning to need S1-MPT-2 14 days later",
+   "cost": 250000,
+   "removed": 791989.0942074805,
+   "rvd": 3.167956376829922
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S3-CHL-1 at the factory",
+   "cost": 48000,
+   "removed": 47947.30695921928,
+   "rvd": 0.9989022283170683
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S3-CHL-2 at the factory",
+   "cost": 48000,
+   "removed": 47679.71836331487,
+   "rvd": 0.9933274659023931
+  },
+  {
+   "kind": "Air freight",
+   "title": "Air-freight S3-CHL-1 (Chiller)",
+   "cost": 160000,
+   "removed": 82792.40620609373,
+   "rvd": 0.5174525387880858
+  },
+  {
+   "kind": "Air freight",
+   "title": "Air-freight S3-CHL-2 (Chiller)",
+   "cost": 160000,
+   "removed": 82725.08813370764,
+   "rvd": 0.5170318008356728
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S2-SWG-A from Site 2 to Site 1; Site 2 takes S1-SWG-B's shipment",
+   "cost": 85000,
+   "removed": 18553.0043553859,
+   "rvd": 0.21827063947512823
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S1-SWG-B at the factory",
+   "cost": 152000,
+   "removed": 18553.0043553859,
+   "rvd": 0.12205923918017039
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S3-SWG-A at the factory",
+   "cost": 88000,
+   "removed": 10713.301321342587,
+   "rvd": 0.12174206046980213
+  },
+  {
+   "kind": "Resequence",
+   "title": "Resequence commissioning to need S1-SWG-B 14 days later",
+   "cost": 250000,
+   "removed": 18195.845770269632,
+   "rvd": 0.07278338308107853
+  },
+  {
+   "kind": "Air freight",
+   "title": "Air-freight S3-SWG-A (MV switchgear)",
+   "cost": 240000,
+   "removed": 12677.736668974161,
+   "rvd": 0.05282390278739234
+  },
+  {
+   "kind": "Resequence",
+   "title": "Resequence commissioning to need S3-SWG-A 14 days later",
+   "cost": 250000,
+   "removed": 10165.054193295538,
+   "rvd": 0.040660216773182156
+  },
+  {
+   "kind": "Broker unit",
+   "title": "Buy an in-stock or refurbished unit to replace S3-SWG-A",
+   "cost": 495000,
+   "removed": 11509.25298911333,
+   "rvd": 0.02325101613962289
+  },
+  {
+   "kind": "Resequence",
+   "title": "Resequence commissioning to need S2-MPT-1 14 days later",
+   "cost": 250000,
+   "removed": 1456.3699110150337,
+   "rvd": 0.005825479644060135
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S2-MPT-1 at the factory",
+   "cost": 336000,
+   "removed": 1456.3699110150337,
+   "rvd": 0.004334434258973315
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S1-CHL-1 at the factory",
+   "cost": 72000,
+   "removed": 0,
+   "rvd": 0
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S1-CHL-2 at the factory",
+   "cost": 72000,
+   "removed": 0,
+   "rvd": 0
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S1-CHL-3 at the factory",
+   "cost": 72000,
+   "removed": 0,
+   "rvd": 0
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S2-CHL-1 at the factory",
+   "cost": 72000,
+   "removed": 0,
+   "rvd": 0
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S2-CHL-2 at the factory",
+   "cost": 72000,
+   "removed": 0,
+   "rvd": 0
+  },
+  {
+   "kind": "Air freight",
+   "title": "Air-freight S3-LVS-1 (LV switchgear)",
+   "cost": 70000,
+   "removed": 0,
+   "rvd": 0
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-LVS-1 from Site 1 to Site 2; Site 1 takes S2-LVS-1's shipment",
+   "cost": 85000,
+   "removed": 0,
+   "rvd": 0
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-LVS-2 from Site 1 to Site 2; Site 1 takes S2-LVS-1's shipment",
+   "cost": 85000,
+   "removed": 0,
+   "rvd": 0
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-UPS-1 from Site 1 to Site 2; Site 1 takes S2-UPS-1's shipment",
+   "cost": 85000,
+   "removed": -1246.1186163127422,
+   "rvd": -0.014660219015444027
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-UPS-2 from Site 1 to Site 2; Site 1 takes S2-UPS-1's shipment",
+   "cost": 85000,
+   "removed": -1246.1186163127422,
+   "rvd": -0.014660219015444027
+  },
+  {
+   "kind": "Broker unit",
+   "title": "Buy an in-stock or refurbished unit to replace S1-SWG-B",
+   "cost": 855000,
+   "removed": -14092.004052609205,
+   "rvd": -0.016481876084923047
+  },
+  {
+   "kind": "Broker unit",
+   "title": "Buy an in-stock or refurbished unit to replace S2-MPT-1",
+   "cost": 1890000,
+   "removed": -659084.3273455501,
+   "rvd": -0.34872186632039687
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-CHL-1 from Site 1 to Site 2; Site 1 takes S2-CHL-1's shipment",
+   "cost": 85000,
+   "removed": -57595.35045263171,
+   "rvd": -0.6775923582662554
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-CHL-2 from Site 1 to Site 2; Site 1 takes S2-CHL-1's shipment",
+   "cost": 85000,
+   "removed": -57595.35045263171,
+   "rvd": -0.6775923582662554
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-CHL-3 from Site 1 to Site 2; Site 1 takes S2-CHL-1's shipment",
+   "cost": 85000,
+   "removed": -57595.35045263171,
+   "rvd": -0.6775923582662554
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-CHL-1 from Site 1 to Site 2; Site 1 takes S2-CHL-2's shipment",
+   "cost": 85000,
+   "removed": -58239.49278707802,
+   "rvd": -0.6851705033773885
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-CHL-2 from Site 1 to Site 2; Site 1 takes S2-CHL-2's shipment",
+   "cost": 85000,
+   "removed": -58239.49278707802,
+   "rvd": -0.6851705033773885
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-CHL-3 from Site 1 to Site 2; Site 1 takes S2-CHL-2's shipment",
+   "cost": 85000,
+   "removed": -58239.49278707802,
+   "rvd": -0.6851705033773885
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-GEN-1 from Site 1 to Site 2; Site 1 takes S2-GEN-1's shipment",
+   "cost": 85000,
+   "removed": -78325.55438743532,
+   "rvd": -0.9214771104404155
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-GEN-2 from Site 1 to Site 2; Site 1 takes S2-GEN-1's shipment",
+   "cost": 85000,
+   "removed": -78325.55438743532,
+   "rvd": -0.9214771104404155
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-GEN-3 from Site 1 to Site 2; Site 1 takes S2-GEN-1's shipment",
+   "cost": 85000,
+   "removed": -78325.55438743532,
+   "rvd": -0.9214771104404155
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-GEN-4 from Site 1 to Site 2; Site 1 takes S2-GEN-1's shipment",
+   "cost": 85000,
+   "removed": -78325.55438743532,
+   "rvd": -0.9214771104404155
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-GEN-1 from Site 1 to Site 2; Site 1 takes S2-GEN-2's shipment",
+   "cost": 85000,
+   "removed": -79727.06386627257,
+   "rvd": -0.9379654572502655
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-GEN-2 from Site 1 to Site 2; Site 1 takes S2-GEN-2's shipment",
+   "cost": 85000,
+   "removed": -79727.06386627257,
+   "rvd": -0.9379654572502655
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-GEN-3 from Site 1 to Site 2; Site 1 takes S2-GEN-2's shipment",
+   "cost": 85000,
+   "removed": -79727.06386627257,
+   "rvd": -0.9379654572502655
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-GEN-4 from Site 1 to Site 2; Site 1 takes S2-GEN-2's shipment",
+   "cost": 85000,
+   "removed": -79727.06386627257,
+   "rvd": -0.9379654572502655
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-GEN-1 from Site 1 to Site 2; Site 1 takes S2-GEN-3's shipment",
+   "cost": 85000,
+   "removed": -79779.31570155919,
+   "rvd": -0.9385801847242257
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-GEN-2 from Site 1 to Site 2; Site 1 takes S2-GEN-3's shipment",
+   "cost": 85000,
+   "removed": -79779.31570155919,
+   "rvd": -0.9385801847242257
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-GEN-3 from Site 1 to Site 2; Site 1 takes S2-GEN-3's shipment",
+   "cost": 85000,
+   "removed": -79779.31570155919,
+   "rvd": -0.9385801847242257
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-GEN-4 from Site 1 to Site 2; Site 1 takes S2-GEN-3's shipment",
+   "cost": 85000,
+   "removed": -79779.31570155919,
+   "rvd": -0.9385801847242257
+  },
+  {
+   "kind": "Broker unit",
+   "title": "Buy an in-stock or refurbished unit to replace S3-MPT-1",
+   "cost": 1170000,
+   "removed": -1182038.6156067923,
+   "rvd": -1.0102894150485404
+  },
+  {
+   "kind": "Broker unit",
+   "title": "Buy an in-stock or refurbished unit to replace S1-MPT-2",
+   "cost": 1890000,
+   "removed": -35139194.052456334,
+   "rvd": -18.592166165320812
+  },
+  {
+   "kind": "Broker unit",
+   "title": "Buy an in-stock or refurbished unit to replace S1-MPT-1",
+   "cost": 1890000,
+   "removed": -35176885.83927925,
+   "rvd": -18.612108909671562
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-MPT-1 from Site 1 to Site 2; Site 1 takes S2-MPT-1's shipment",
+   "cost": 85000,
+   "removed": -5052583.535402551,
+   "rvd": -59.442159240030016
+  },
+  {
+   "kind": "Transfer",
+   "title": "Move S1-MPT-2 from Site 1 to Site 2; Site 1 takes S2-MPT-1's shipment",
+   "cost": 85000,
+   "removed": -5086664.528476119,
+   "rvd": -59.84311209971905
+  }
+ ],
+ "plan": [
+  {
+   "kind": "Transfer",
+   "title": "Move S2-SWG-A from Site 2 to Site 1; Site 2 takes S1-SWG-A's shipment",
+   "cost": 85000,
+   "removed": 6120985.914393425,
+   "rvd": 72.01159899286382,
+   "per_site": [
+    6120985.914393418,
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S3-MPT-1 at the factory",
+   "cost": 208000,
+   "removed": 2093100.7471412942,
+   "rvd": 10.062984361256222,
+   "per_site": [
+    0,
+    0,
+    2093100.7471412905
+   ]
+  },
+  {
+   "kind": "Temporary power",
+   "title": "Rent temporary generation to energize Site 2 before the utility feed",
+   "cost": 1800000,
+   "removed": 15043520.680436242,
+   "rvd": 8.357511489131246,
+   "per_site": [
+    0,
+    15043520.680436246,
+    0
+   ]
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S1-MPT-1 at the factory",
+   "cost": 336000,
+   "removed": 2753077.6187838987,
+   "rvd": 8.193683389237794,
+   "per_site": [
+    2753077.6187838996,
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S1-MPT-2 at the factory",
+   "cost": 336000,
+   "removed": 3493301.0234905183,
+   "rvd": 10.396729236578924,
+   "per_site": [
+    3493301.0234905174,
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "Factory expedite",
+   "title": "Pay to expedite S1-SWG-B at the factory",
+   "cost": 152000,
+   "removed": 388410.73591278493,
+   "rvd": 2.555333788899901,
+   "per_site": [
+    388410.73591278587,
+    0,
+    0
+   ]
+  }
+ ]
+}

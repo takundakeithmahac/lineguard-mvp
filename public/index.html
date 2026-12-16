@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LineGuard Long-Lead Risk Audit · VentoryOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#14202e; --muted:#5b6878; --line:#dde3ea;
+  --accent:#1d5fd1; --accent-soft:#e6eefc;
+  --crit:#c2352b; --crit-soft:#fbe9e7; --warn:#b26b00; --warn-soft:#fdf1dc; --good:#1f7a4d; --good-soft:#e3f3ea;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f151d; --panel:#161e29; --ink:#e6ecf3; --muted:#93a1b2; --line:#263242;
+    --accent:#6ea2ff; --accent-soft:#1a2a45;
+    --crit:#ff7b6e; --crit-soft:#3a1d1b; --warn:#f0b04a; --warn-soft:#3a2b12; --good:#5fd197; --good-soft:#15301f;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 64px;display:grid;gap:28px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:30px;font-weight:700} h2{font-size:21px;font-weight:600} h3{font-size:16px;font-weight:600}
+.muted{color:var(--muted)} .num{font-family:var(--mono);font-variant-numeric:tabular-nums} .small{font-size:13px}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
+.badge.user{background:var(--good-soft);color:var(--good)}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.file{padding:16px;display:grid;gap:10px;align-content:start}
+.file .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.status{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.status.user{background:var(--good-soft);color:var(--good)}
+button,.btn{font:inherit;font-size:13px;font-weight:600;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,.btn:focus-within,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{filter:brightness(1.08);color:#fff}
+.btn{position:relative;display:inline-flex}
+.btn input{position:absolute;width:1px;height:1px;opacity:0}
+.runbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.runbar label.f{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
+input[type=date],input[type=text]{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+.errors{color:var(--crit);font-size:14px}
+.preview{max-height:220px;overflow:auto;border-top:1px solid var(--line);margin:0 -16px -16px}
+.preview table{font-size:12px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));overflow:hidden}
+.kpi{padding:16px 18px;border-right:1px solid var(--line)} .kpi:last-child{border-right:0}
+.kpi .v{font-family:var(--mono);font-size:26px;font-weight:500;line-height:1.2}
+.kpi .l{font-size:13px;color:var(--muted)}
+.kpi .v.crit{color:var(--crit)} .kpi .v.good{color:var(--good)}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.site{padding:16px 16px 12px;display:grid;gap:10px;border-top:4px solid var(--crit)}
+.site.warn{border-top-color:var(--warn)} .site.good{border-top-color:var(--good)}
+.site .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13px}
+.site .grid b{display:block;font-family:var(--mono);font-size:15px;font-weight:500}
+.setter{font-size:13px;padding:8px 10px;border-radius:7px;background:var(--bg)}
+svg text{fill:var(--muted);font-family:var(--mono);font-size:10px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-weight:600;font-size:12px;color:var(--muted);text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel);position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+td.num{white-space:nowrap}
+.sev{width:4px;padding:0} .sev.crit{background:var(--crit)} .sev.warn{background:var(--warn)}
+.bar{display:flex;align-items:center;gap:8px;min-width:120px}
+.bar .track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar .fill{display:block;height:100%;background:var(--accent)}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.chip.setter{background:var(--crit-soft);color:var(--crit)} .chip.trap{background:var(--warn-soft);color:var(--warn)}
+.chip.kind{background:var(--accent-soft);color:var(--accent)} .chip.no{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.chip.yes{background:var(--good-soft);color:var(--good)}
+.callout{padding:14px 16px;border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;font-size:14px;margin-bottom:12px}
+.planwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.planwrap{grid-template-columns:1fr}}
+.plan{display:grid}
+.step{display:grid;grid-template-columns:34px 1fr auto;gap:12px;padding:14px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;background:none;font-weight:400;font-size:14px}
+.step:last-child{border-bottom:0}
+.step:hover{background:var(--accent-soft);color:var(--ink)}
+.step[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.step .n{font-family:var(--mono);font-size:18px;color:var(--accent);font-weight:500}
+.step .t{font-weight:600;margin:2px 0 4px} .step .m{font-size:12.5px;color:var(--muted)}
+.step .rvd{text-align:right;font-family:var(--mono)} .step .rvd b{display:block;font-size:20px;font-weight:500;color:var(--good)}
+.record{padding:18px;display:grid;gap:12px;position:sticky;top:12px}
+.record dl{margin:0;display:grid;gap:10px}
+.record dt{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.record dd{margin:2px 0 0;font-size:14px} .record ul{margin:4px 0 0;padding-left:18px}
+.record .src{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.downloads{padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cal{padding:16px;display:grid;gap:12px}
+.method{padding:18px;display:grid;gap:10px;font-size:14px}
+.method code{font-family:var(--mono);font-size:13px;background:var(--bg);padding:2px 6px;border-radius:5px}
+.loading{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand">VentoryOS · LineGuard</div>
+      <h1>Long-Lead Risk Audit</h1>
+      <div class="muted small">Prices every late item in dollars of delay, ranks the cheapest way to protect each energization date, and explains each choice.</div>
+    </div>
+    <div style="display:grid;gap:6px;justify-items:end">
+      <span class="badge" id="dataBadge">Sample portfolio · fictional data</span>
+      <span class="muted small num" id="metaLine"></span>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-inputs">
+    <div class="sechead"><h2 id="h-inputs">1 · Inputs: three files from the builder</h2><span class="muted small">CSV with the column names shown. Files are sent to the audit engine, used for this run, and not stored.</span></div>
+    <div class="inputs" id="inputs"></div>
+    <div class="runbar">
+      <button class="primary" id="runBtn" type="button">Run audit</button>
+      <button id="resetBtn" type="button">Reset to sample data</button>
+      <label class="f" for="asOf">Audit date <input type="date" id="asOf"></label>
+      <span class="loading" id="runState" role="status"></span>
+    </div>
+    <div class="errors" id="errors" role="alert"></div>
+  </section>
+
+  <div id="results" class="hidden" style="display:grid;gap:28px">
+  <section aria-label="Summary"><div class="panel summary" id="summary"></div></section>
+
+  <section aria-labelledby="h-sites">
+    <div class="sechead"><h2 id="h-sites">2 · Energization risk by site</h2><span class="muted small">Each site energizes only when its last critical item is installed.</span></div>
+    <div class="sites" id="sites"></div>
+  </section>
+
+  <section aria-labelledby="h-radar">
+    <div class="sechead"><h2 id="h-radar">3 · Risk Radar</h2><span class="muted small">Dollars at risk = exposure removed if this item alone arrived on time.</span></div>
+    <div class="callout" id="trap"></div>
+    <div class="panel tablewrap"><table id="radar"></table></div>
+  </section>
+
+  <section aria-labelledby="h-plan">
+    <div class="sechead"><h2 id="h-plan">4 · Recovery Plan</h2><span class="muted small">Ranked by exposure removed per dollar across all sites, re-ranked after each step. Select a step to read its Decision Record.</span></div>
+    <div class="planwrap">
+      <div class="panel plan" id="plan"></div>
+      <div class="panel record" id="record" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-all">
+    <div class="sechead"><h2 id="h-all">5 · Every option considered</h2><span class="muted small">Recommended only while exposure removed per dollar is above 1.</span></div>
+    <div class="panel tablewrap" style="max-height:520px"><table id="options"></table></div>
+  </section>
+
+  <section aria-labelledby="h-dl">
+    <div class="sechead"><h2 id="h-dl">6 · Reports and baseline</h2><span class="muted small">The same numbers, as files to send to the customer. The baseline is the no-action forecast that the Value Ledger compares outcomes against.</span></div>
+    <div class="panel downloads">
+      <button type="button" data-dl="pdf">Download PDF report</button>
+      <button type="button" data-dl="xlsx">Download Excel workbook</button>
+      <button type="button" data-dl="ledger">Download baseline ledger (SQLite)</button>
+      <button type="button" data-dl="json">Download JSON</button>
+      <span class="loading" id="dlState" role="status"></span>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-cal">
+    <div class="sechead"><h2 id="h-cal">7 · Back-test: check the forecast against what actually arrived</h2><span class="muted small">Target: 70–90% of actual arrivals inside the forecast's 80% range.</span></div>
+    <div class="panel cal">
+      <div class="muted small">Upload a CSV with <code class="num">item_id,actual_arrival</code> (dates as YYYY-MM-DD). Set the audit date above to a date before the items arrived. The example file holds made-up dates that show the format.</div>
+      <div class="runbar" style="margin-top:0">
+        <label class="btn" for="actFile">Upload actual arrivals<input id="actFile" type="file" accept=".csv,text/csv"></label>
+        <button type="button" id="actSample">Use example file</button>
+        <span class="loading" id="calState" role="status"></span>
+      </div>
+      <div id="calOut"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-method">
+    <div class="sechead"><h2 id="h-method">How the numbers are made</h2></div>
+    <div class="panel method">
+      <div><b>Expected exposure</b> at a site: <code>E = value of a day × average over scenarios of max over critical items (arrival − need-by, if positive)</code>. Only the latest item sets the date.</div>
+      <div><b>Ranking</b>: <code>RVD = Σ exposure removed across all sites ÷ cost</code>. Transfers count both sites. Recommend while RVD &gt; 1.</div>
+      <div><b>Arrival</b> = confirmed ship date + supplier slip + transit by route, sampled in <span id="runs2">4,000</span> scenarios with the same random draws for every option.</div>
+      <div><b>Need-by</b> = energization date − install, test and commissioning days (transformer 70, MV switchgear 49, chiller 42, generator and LV switchgear 35, UPS 28).</div>
+      <div><b>Assumed values in this run</b>:<ul id="assumptions" style="margin:4px 0 0;padding-left:18px"></ul></div>
+      <div class="muted small">Dollar figures are expected values, not certainties. Fix effects are estimates and must be confirmed with quotes before money is spent. Every site, supplier and number in the sample portfolio is fictional.</div>
+    </div>
+  </section>
+  </div>
+
+  <footer>LineGuard MVP · VentoryOS. The audit engine runs on the server in Python. The sample data is fictional.</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+const SAMPLE_AS_OF = '2026-11-02';
+const FILES = [
+  {key:'schedule', title:'Project schedule', desc:'Sites, MW, energization dates, value of a day', cols:'site_id, site_name, location, mw, milestone, milestone_date, value_per_day_usd'},
+  {key:'equipment', title:'Equipment list', desc:'Long-lead items per site, type, rating, supplier', cols:'item_id, site_id, item_type, rating, supplier'},
+  {key:'orders', title:'Purchase orders', desc:'Confirmed ship dates, status, route, price', cols:'item_id, po_number, factory, promised_ship, confirmed_ship, status, delivered_date, route, price_usd'}
+];
+const state = { sample:{}, texts:{}, user:{}, open:{}, result:null, sel:0 };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = x => { const a = Math.abs(x); const s = a >= 1e6 ? '$' + (a/1e6).toFixed(1) + 'M' : a >= 1e3 ? '$' + Math.round(a/1e3) + 'K' : '$' + Math.round(a); return (x < 0 ? '−' : '') + s; };
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const date = s => s ? MON[+s.slice(5,7)-1] + ' ' + (+s.slice(8,10)) + ', ' + s.slice(0,4) : '';
+const dshort = s => s ? MON[+s.slice(5,7)-1] + ' ' + (+s.slice(8,10)) : '';
+const pct = x => Math.round(x*100) + '%';
+
+function parseCSV(text){
+  const rows=[]; let row=[], cell='', q=false;
+  for (let i=0;i<text.length;i++){ const c=text[i];
+    if (q){ if (c==='"'){ if (text[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=c; }
+    else if (c==='"') q=true; else if (c===','){row.push(cell);cell='';}
+    else if (c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++; row.push(cell);rows.push(row);row=[];cell=''; } else cell+=c; }
+  if (cell!==''||row.length){row.push(cell);rows.push(row);}
+  const clean = rows.filter(r => r.some(x => x.trim()!==''));
+  if (!clean.length) return [];
+  const head = clean.shift().map(h => h.trim().toLowerCase());
+  return clean.map(r => Object.fromEntries(head.map((h,i) => [h,(r[i]||'').trim()])));
+}
+
+async function api(body){
+  const res = await fetch('/api/audit', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  return res;
+}
+function payload(extra){
+  return Object.assign({ schedule: state.texts.schedule, equipment: state.texts.equipment, orders: state.texts.orders,
+    as_of: $('asOf').value || SAMPLE_AS_OF, fictional: !Object.keys(state.user).length }, extra || {});
+}
+
+function renderInputs(){
+  $('inputs').innerHTML = FILES.map(f => {
+    const rows = parseCSV(state.texts[f.key] || ''); const cols = rows.length ? Object.keys(rows[0]) : [];
+    const mine = state.user[f.key];
+    const preview = state.open[f.key] ? `<div class="preview"><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    return `<div class="panel file">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3>${f.title}</h3><span class="status ${mine?'user':''}" title="${esc(mine||'')}">${mine ? esc(mine) : 'Sample loaded'}</span></div>
+      <div class="muted small">${f.desc} · <span class="num">${rows.length}</span> rows</div>
+      <div class="muted small">Columns: <span class="num">${f.cols}</span></div>
+      <div class="row">
+        <label class="btn" for="file-${f.key}">Replace with your CSV<input id="file-${f.key}" type="file" accept=".csv,text/csv" data-key="${f.key}"></label>
+        <button type="button" data-view="${f.key}">${state.open[f.key] ? 'Hide rows' : 'View rows'}</button>
+        <a class="btn" href="/sample/${f.key}.csv" download>Sample CSV</a>
+      </div>${preview}</div>`;
+  }).join('');
+  document.querySelectorAll('input[type=file][data-key]').forEach(inp => inp.addEventListener('change', e => {
+    const file = e.target.files[0]; if (!file) return; const key = e.target.dataset.key;
+    const rd = new FileReader(); rd.onload = () => { state.texts[key] = String(rd.result); state.user[key] = file.name;
+      if (!$('asOf').dataset.touched) $('asOf').value = new Date().toLocaleDateString('en-CA');
+      renderInputs(); run(); }; rd.readAsText(file);
+  }));
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.view; state.open[k] = !state.open[k]; renderInputs(); }));
+  const n = Object.keys(state.user).length;
+  $('dataBadge').textContent = n ? 'Your data · ' + n + ' of 3 files uploaded' : 'Sample portfolio · fictional data';
+  $('dataBadge').className = 'badge' + (n ? ' user' : '');
+}
+
+async function run(){
+  $('errors').textContent = ''; $('runState').textContent = 'Running 4,000 scenarios on the audit engine…'; $('runBtn').disabled = true;
+  try {
+    const res = await api(payload());
+    const data = await res.json();
+    if (!res.ok){ $('errors').innerHTML = (data.errors || ['The audit could not run.']).map(esc).join('<br>'); $('runState').textContent=''; return; }
+    state.result = data; state.sel = 0; $('calOut').innerHTML = ''; $('calState').textContent = '';
+    renderAll();
+    $('results').classList.remove('hidden');
+    $('runState').textContent = `Done: ${data.summary.runs.toLocaleString()} scenarios, ${data.radar.length} items, ${data.options.length} options.`;
+  } catch(e){ $('errors').textContent = 'Could not reach the audit engine: ' + e.message; $('runState').textContent=''; }
+  finally { $('runBtn').disabled = false; }
+}
+
+function renderAll(){
+  const d = state.result, s = d.summary;
+  $('metaLine').textContent = `As of ${date(s.as_of)} · ${s.runs.toLocaleString()} scenarios · seed ${s.seed}`;
+  $('runs2').textContent = s.runs.toLocaleString();
+  $('summary').innerHTML = [
+    ['crit', money(s.total_before), 'Expected exposure today, all sites'],
+    ['good', money(s.total_after), 'Exposure after the recovery plan'],
+    ['', money(s.plan_cost), 'Plan cost, ' + s.plan_steps + ' actions'],
+    ['good', s.removed_per_dollar.toFixed(1) + '×', 'Exposure removed per dollar spent']
+  ].map(k => `<div class="kpi"><div class="v ${k[0]}">${k[1]}</div><div class="l">${k[2]}</div></div>`).join('');
+  $('assumptions').innerHTML = d.assumptions.map(a => `<li>${esc(a)}</li>`).join('');
+  renderSites(); renderRadar(); renderPlan(); renderOptions();
+}
+
+function hist(h){
+  const B = h.counts.length, top = Math.max(1, ...h.counts), W = 300, H = 64, bw = W / B;
+  const bars = h.counts.map((c,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(H-14-(c/top)*(H-20)).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${((c/top)*(H-20)).toFixed(1)}" rx="1.5" fill="var(--accent)" fill-opacity="${i===0 ? .35 : .8}"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Distribution of days of slip"><line x1="0" x2="${W}" y1="${H-14}" y2="${H-14}" stroke="var(--line)"/>${bars}<text x="0" y="${H-2}">0 d</text><text x="${W}" y="${H-2}" text-anchor="end">${h.max_days} d late</text></svg>`;
+}
+
+function renderSites(){
+  $('sites').innerHTML = state.result.sites.map(s => {
+    const cls = s.expected_exposure > 5e6 ? '' : s.expected_exposure > 5e5 ? 'warn' : 'good';
+    return `<div class="panel site ${cls}">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3>${esc(s.name)}${s.location ? ' · <span class="muted" style="font-weight:500">' + esc(s.location) + '</span>' : ''}</h3><span class="num small">${s.capacity} ${esc(s.unit)}</span></div>
+      <div class="grid">
+        <div><span class="muted">Planned ${esc(s.milestone.toLowerCase())}</span><b>${date(s.milestone_date)}</b></div>
+        <div><span class="muted">Expected exposure</span><b style="color:var(--${cls||'crit'})">${money(s.expected_exposure)}</b></div>
+        <div><span class="muted">Likely slip (P50 / P80)</span><b>${Math.round(s.slip_p50)} / ${Math.round(s.slip_p80)} days</b></div>
+        <div><span class="muted">Chance of slipping</span><b>${pct(s.prob_late)}</b></div>
+      </div>
+      ${hist(s.histogram)}
+      <div class="setter">${s.date_setter ? `Date set by <b>${esc(s.date_setter)}</b> (${esc(s.setter_type)}) in ${pct(s.setter_share)} of late scenarios` : 'No item is likely to move this date.'}</div>
+      ${s.value_assumed ? '<div class="muted small">Value of a day assumed: $' + Math.round(s.value_per_day).toLocaleString() + '</div>' : ''}
+    </div>`;
+  }).join('');
+}
+
+function renderRadar(){
+  const d = state.result;
+  const trap = d.radar.find(r => r.status === 'Late, not costly');
+  if (trap){
+    const site = d.sites.find(s => s.id === trap.site_id);
+    $('trap').innerHTML = `<b>Late is not the same as costly.</b> ${esc(trap.item_id)} (${esc(trap.type.toLowerCase())}) has a ${pct(trap.prob_late)} chance of missing its need-by date, about ${Math.round(trap.late_p50)} days late. But ${site && site.date_setter ? esc(site.date_setter) + ' is later still, so it sets the energization date' : 'another item is later still'}. Rushing ${esc(trap.item_id)} protects only ${money(trap.dollars_at_risk)}, so the plan does not pay to rush it.`;
+    $('trap').classList.remove('hidden');
+  } else $('trap').classList.add('hidden');
+  const rows = d.radar.filter(r => r.prob_late >= 0.05 || r.dollars_at_risk > 1000);
+  $('radar').innerHTML = `<thead><tr><th class="sev" aria-label="Severity"></th><th>Item</th><th>Site</th><th>Type · rating</th><th>Supplier</th><th class="r">Need-by</th><th>Chance late</th><th class="r">Late by P50 / P80</th><th class="r">Dollars at risk</th><th>Status</th></tr></thead><tbody>` +
+    rows.map(r => {
+      const sev = r.dollars_at_risk > 1e6 ? 'crit' : (r.dollars_at_risk > 1e5 || r.prob_late > 0.5) ? 'warn' : '';
+      const tag = r.status === 'Sets the date' ? '<span class="chip setter">Sets the date</span>' : r.status === 'Late, not costly' ? '<span class="chip trap">Late, not costly</span>' : r.status === 'Delivered' ? '<span class="chip no">Delivered</span>' : '';
+      return `<tr><td class="sev ${sev}"></td><td class="num">${esc(r.item_id)}</td><td>${esc(r.site)}</td><td>${esc(r.type)}<div class="muted small">${esc(r.rating)}</div></td><td>${esc(r.supplier)}</td><td class="r num">${dshort(r.need_by)}</td>
+        <td><div class="bar"><span class="track"><span class="fill" style="width:${pct(r.prob_late)};background:${r.prob_late>0.5?'var(--crit)':'var(--accent)'}"></span></span><span class="num small">${pct(r.prob_late)}</span></div></td>
+        <td class="r num">${Math.round(r.late_p50)} / ${Math.round(r.late_p80)} d</td><td class="r num"><b>${money(r.dollars_at_risk)}</b></td><td>${tag}</td></tr>`;
+    }).join('') + '</tbody>';
+}
+
+function renderPlan(){
+  const d = state.result;
+  if (!d.plan.length){ $('plan').innerHTML = '<div style="padding:16px">No action removes more exposure than it costs. Keep watching.</div>'; $('record').innerHTML = ''; return; }
+  $('plan').innerHTML = d.plan.map((p,i) => {
+    const hit = Object.entries(p.per_site).filter(([,v]) => Math.abs(v) > 1000).map(([k]) => k).join(', ');
+    return `<button type="button" class="step" data-step="${i}" aria-pressed="${i===state.sel}">
+      <span class="n">${p.step}</span>
+      <span><span class="chip kind">${esc(p.kind)}</span><div class="t">${esc(p.title)}</div><div class="m">Cost <span class="num">${money(p.cost)}</span> · removes <span class="num">${money(p.removed)}</span>${hit ? ' · ' + esc(hit) : ''}</div></span>
+      <span class="rvd"><b>${p.rvd.toFixed(1)}×</b><span class="muted small">per $</span></span></button>`;
+  }).join('');
+  document.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => { state.sel = +b.dataset.step; renderPlan(); }));
+  renderRecord(d.decision_records[state.sel]);
+}
+
+function renderRecord(r){
+  $('record').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3>Decision Record · step ${r.step}</h3><span class="chip kind">${esc(r.kind)}</span></div>
+    <dl>
+      <div><dt>Situation</dt><dd>${esc(r.situation)}</dd></div>
+      <div><dt>Choice</dt><dd>${esc(r.choice)}</dd></div>
+      <div><dt>Cost and effect</dt><dd><span class="num">${money(r.cost)}</span> to remove <span class="num">${money(r.removed)}</span> of expected exposure: <b class="num">${r.rvd.toFixed(1)}×</b> per dollar.
+        <ul>${r.effect_by_site.map(e => `<li>${esc(e.site)}: ${Math.abs(e.change) <= 1000 ? 'no change in exposure' : (e.change >= 0 ? 'removes' : 'adds') + ' <span class="num">' + money(Math.abs(e.change)) + '</span>'}</li>`).join('')}</ul></dd></div>
+      <div><dt>Options considered for this item</dt><dd>${r.options_considered.length ? '<ul>' + r.options_considered.map(o => `<li>${esc(o.kind)}: ${money(o.cost)}, removes ${money(o.removed)} (${o.rvd.toFixed(1)}× per $)</li>`).join('') + '</ul>' : 'No other option was feasible for this item.'}</dd></div>
+      <div><dt>Confidence</dt><dd>${esc(r.confidence)}</dd></div>
+      <div><dt>What would change this decision</dt><dd>${esc(r.what_would_change_it)}</dd></div>
+    </dl>
+    <div class="src">${esc(r.basis)} The no-action forecast is saved as the baseline for the Value Ledger.</div>`;
+}
+
+function renderOptions(){
+  $('options').innerHTML = `<thead><tr><th>Option</th><th>Type</th><th class="r">Cost</th><th class="r">Exposure removed</th><th class="r">Per dollar</th><th>Verdict</th></tr></thead><tbody>` +
+    state.result.options.map(o => `<tr><td>${esc(o.title)}</td><td><span class="chip kind">${esc(o.kind)}</span></td><td class="r num">${money(o.cost)}</td><td class="r num">${money(o.removed)}</td><td class="r num"><b>${o.rvd.toFixed(1)}×</b></td><td>${o.rvd > 1 ? '<span class="chip yes">Worth it</span>' : '<span class="chip no">Not worth it</span>'}</td></tr>`).join('') + '</tbody>';
+}
+
+function save(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+
+document.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', async () => {
+  const fmt = b.dataset.dl;
+  if (fmt === 'json'){ save(new Blob([JSON.stringify(state.result, null, 1)], {type:'application/json'}), 'lineguard-audit.json'); return; }
+  b.disabled = true; $('dlState').textContent = 'Preparing ' + fmt.toUpperCase() + '…';
+  try {
+    const res = await api(payload({format: fmt}));
+    if (!res.ok){ const e = await res.json(); throw new Error((e.errors||[]).join(' ')); }
+    const name = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/);
+    save(await res.blob(), name ? name[1] : 'lineguard.' + fmt);
+    $('dlState').textContent = '';
+  } catch(e){ $('dlState').textContent = 'Download failed: ' + e.message; }
+  finally { b.disabled = false; }
+}));
+
+async function backtest(text, name){
+  $('calState').textContent = 'Comparing ' + name + ' with the forecast…'; $('calOut').innerHTML = '';
+  try {
+    const res = await api(payload({format:'backtest', actuals: text}));
+    const d = await res.json();
+    if (!res.ok) throw new Error((d.errors||[]).join(' '));
+    if (!d.n){ $('calState').textContent = 'No open items in the file match this audit.'; return; }
+    const ok = d.verdict === 'calibrated';
+    const day = n => { const t = new Date(Math.round(n) * 864e5).toISOString().slice(0,10); return dshort(t); };
+    $('calState').textContent = '';
+    $('calOut').innerHTML = `<div class="kpi" style="border:0;padding:0"><div class="v ${ok?'good':'crit'}">${pct(d.share_inside_80)}</div><div class="l">of ${d.n} actual arrivals landed inside the forecast's 80% range: <b>${esc(d.verdict)}</b>. ${d.early} arrived earlier and ${d.late} later than the range.</div></div>
+      <div class="tablewrap" style="max-height:300px;margin-top:10px"><table><thead><tr><th>Item</th><th class="r">Forecast P10</th><th class="r">Forecast P90</th><th class="r">Actual</th><th>Result</th></tr></thead><tbody>${d.rows.map(r => `<tr><td class="num">${esc(r.item_id)}</td><td class="r num">${day(r.p10)}</td><td class="r num">${day(r.p90)}</td><td class="r num">${day(r.actual)}</td><td>${r.inside ? '<span class="chip yes">Inside</span>' : r.early ? '<span class="chip trap">Earlier</span>' : '<span class="chip setter">Later</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+  } catch(e){ $('calState').textContent = 'Back-test failed: ' + e.message; }
+}
+$('actFile').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => backtest(String(rd.result), f.name); rd.readAsText(f); });
+$('actSample').addEventListener('click', async () => backtest(await (await fetch('/sample/actual_arrivals.csv')).text(), 'the example file'));
+
+$('asOf').value = SAMPLE_AS_OF;
+$('asOf').addEventListener('change', () => { $('asOf').dataset.touched = '1'; });
+$('runBtn').addEventListener('click', run);
+$('resetBtn').addEventListener('click', () => { state.texts = Object.assign({}, state.sample); state.user = {}; $('asOf').value = SAMPLE_AS_OF; delete $('asOf').dataset.touched; renderInputs(); run(); });
+
+(async () => {
+  for (const f of FILES) state.sample[f.key] = await (await fetch('/sample/' + f.key + '.csv')).text();
+  state.texts = Object.assign({}, state.sample);
+  renderInputs(); run();
+})();
+})();
+</script>
+</body>
+</html>

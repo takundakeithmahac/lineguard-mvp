@@ -1,0 +1,34 @@
+item_id,site_id,item_type,rating,supplier
+S1-MPT-1,S1,Power transformer,138/34.5 kV 80 MVA,Kessler Transformers
+S1-MPT-2,S1,Power transformer,138/34.5 kV 80 MVA,Kessler Transformers
+S1-SWG-A,S1,MV switchgear,38 kV 2000 A,Northfield Electric
+S1-SWG-B,S1,MV switchgear,38 kV 2000 A,Northfield Electric
+S1-LVS-1,S1,LV switchgear,480 V 4000 A,Harlow Controls
+S1-LVS-2,S1,LV switchgear,480 V 4000 A,Harlow Controls
+S1-GEN-1,S1,Generator,3 MW diesel,Apex Power Systems
+S1-GEN-2,S1,Generator,3 MW diesel,Apex Power Systems
+S1-GEN-3,S1,Generator,3 MW diesel,Apex Power Systems
+S1-GEN-4,S1,Generator,3 MW diesel,Apex Power Systems
+S1-CHL-1,S1,Chiller,1500 ton,Polar Cooling
+S1-CHL-2,S1,Chiller,1500 ton,Polar Cooling
+S1-CHL-3,S1,Chiller,1500 ton,Polar Cooling
+S1-UPS-1,S1,UPS,2.5 MW,Vertex UPS
+S1-UPS-2,S1,UPS,2.5 MW,Vertex UPS
+S2-UTIL,S2,Utility interconnection,138 kV feed,Midstate Utility
+S2-MPT-1,S2,Power transformer,138/34.5 kV 80 MVA,Kessler Transformers
+S2-SWG-A,S2,MV switchgear,38 kV 2000 A,Northfield Electric
+S2-LVS-1,S2,LV switchgear,480 V 4000 A,Harlow Controls
+S2-GEN-1,S2,Generator,3 MW diesel,Apex Power Systems
+S2-GEN-2,S2,Generator,3 MW diesel,Apex Power Systems
+S2-GEN-3,S2,Generator,3 MW diesel,Apex Power Systems
+S2-CHL-1,S2,Chiller,1500 ton,Polar Cooling
+S2-CHL-2,S2,Chiller,1500 ton,Polar Cooling
+S2-UPS-1,S2,UPS,2.5 MW,Vertex UPS
+S3-MPT-1,S3,Power transformer,132/33 kV 40 MVA,Kessler Transformers
+S3-SWG-A,S3,MV switchgear,33 kV 1250 A,Northfield Electric
+S3-LVS-1,S3,LV switchgear,400 V 3200 A,Harlow Controls
+S3-GEN-1,S3,Generator,2.5 MW diesel,Apex Power Systems
+S3-GEN-2,S3,Generator,2.5 MW diesel,Apex Power Systems
+S3-CHL-1,S3,Chiller,800 ton,Polar Cooling
+S3-CHL-2,S3,Chiller,800 ton,Polar Cooling
+S3-UPS-1,S3,UPS,1.2 MW,Vertex UPS
