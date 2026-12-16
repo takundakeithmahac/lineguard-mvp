@@ -2,8 +2,12 @@
   "framework": null,
   "functions": {
     "api/audit.py": {
-      "includeFiles": "{lineguard/**,templates/**}",
+      "includeFiles": "{lineguard/**,templates/**,api/_http.py}",
       "maxDuration": 60
+    },
+    "api/ledger.py": {
+      "includeFiles": "{lineguard/**,templates/**,api/_http.py}",
+      "maxDuration": 30
     }
   }
 }

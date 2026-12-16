@@ -185,6 +185,22 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
     </div>
   </section>
 
+  <section aria-labelledby="h-led">
+    <div class="sechead"><h2 id="h-led">8 · Value Ledger</h2><span class="muted small">Save this audit's no-action baseline, then record what actually happened to measure value protected.</span></div>
+    <div class="panel cal" id="ledgerPanel">
+      <div class="muted small" id="ledStatus">Checking the ledger…</div>
+      <div class="runbar" style="margin-top:0" id="ledControls">
+        <label class="f" for="ledKey">Access key <input type="password" id="ledKey" autocomplete="off" placeholder="Ledger access key"></label>
+        <label class="f" for="ledCustomer">Customer <input type="text" id="ledCustomer" placeholder="Customer name"></label>
+        <button class="primary" type="button" id="ledSave">Save this audit to the ledger</button>
+        <button type="button" id="ledRefresh">Show saved audits</button>
+        <span class="loading" id="ledState" role="status"></span>
+      </div>
+      <div class="tablewrap" id="ledList"></div>
+      <div id="ledDetail"></div>
+    </div>
+  </section>
+
   <section aria-labelledby="h-method">
     <div class="sechead"><h2 id="h-method">How the numbers are made</h2></div>
     <div class="panel method">
@@ -198,7 +214,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
   </section>
   </div>
 
-  <footer>LineGuard MVP · VentoryOS. The audit engine runs on the server in Python. The sample data is fictional.</footer>
+  <footer>LineGuard MVP · VentoryOS. The audit engine runs on the server in Python; the Value Ledger is stored in Supabase. The sample data is fictional.</footer>
 </div>
 
 <script>
@@ -405,6 +421,97 @@ async function backtest(text, name){
 }
 $('actFile').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => backtest(String(rd.result), f.name); rd.readAsText(f); });
 $('actSample').addEventListener('click', async () => backtest(await (await fetch('/sample/actual_arrivals.csv')).text(), 'the example file'));
+
+// ---------- Value Ledger ----------
+const led = { status: null, open: null };
+const ledHeaders = () => { const k = $('ledKey').value; sessionStorage.setItem('lgKey', k); return k ? {'X-Ledger-Key': k} : {}; };
+async function ledFetch(url, opts){
+  const res = await fetch(url, Object.assign({}, opts, {headers: Object.assign({'Content-Type':'application/json'}, ledHeaders())}));
+  const data = await res.json().catch(() => ({errors:['The server sent an unreadable reply.']}));
+  if (!res.ok) throw new Error((data.errors || ['Request failed']).join(' '));
+  return data;
+}
+const ledMsg = t => { $('ledState').textContent = t; };
+async function ledInit(){
+  try {
+    led.status = await (await fetch('/api/ledger?status')).json();
+  } catch(e){ led.status = {configured:false}; }
+  const s = led.status;
+  if (!s.configured){
+    $('ledStatus').innerHTML = 'The Value Ledger is <b>not connected</b> on this server yet. To turn it on, set <span class="num">SUPABASE_URL</span>, <span class="num">SUPABASE_SERVICE_ROLE_KEY</span> and <span class="num">LEDGER_ACCESS_KEY</span> (see the README). Meanwhile, download the baseline file in section 6.';
+    $('ledControls').classList.add('hidden'); return;
+  }
+  $('ledStatus').innerHTML = 'Connected to <b>' + (s.store === 'supabase' ? 'Supabase' : 'a local SQLite file') + '</b>. ' + (s.key_required ? 'Enter the access key to save or open audits.' : 'Local dev server: no access key needed.');
+  if (!s.key_required) $('ledKey').closest('label').classList.add('hidden');
+  $('ledKey').value = sessionStorage.getItem('lgKey') || '';
+}
+async function ledSave(){
+  if (!state.result){ ledMsg('Run an audit first.'); return; }
+  $('ledSave').disabled = true; ledMsg('Saving the baseline…');
+  try {
+    const d = await ledFetch('/api/audit', {method:'POST', body: JSON.stringify(payload({save:true, customer: $('ledCustomer').value, received_at: new Date().toISOString()}))});
+    ledMsg('Saved as audit #' + d.ledger.audit_id + '.');
+    await ledList(); await ledOpen(d.ledger.audit_id);
+  } catch(e){ ledMsg('Could not save: ' + e.message); }
+  finally { $('ledSave').disabled = false; }
+}
+async function ledList(){
+  try {
+    const d = await ledFetch('/api/ledger');
+    if (!d.audits.length){ $('ledList').innerHTML = '<div class="muted small">No audits saved yet.</div>'; return; }
+    $('ledList').innerHTML = `<table><thead><tr><th>#</th><th>Saved (UTC)</th><th>Customer</th><th>As of</th><th class="r">Exposure</th><th class="r">After plan</th><th class="r">Plan cost</th><th></th></tr></thead><tbody>${d.audits.map(a => `<tr><td class="num">${a.id}</td><td class="num">${esc(String(a.created_at).slice(0,16).replace('T',' '))}</td><td>${esc(a.customer || '—')}</td><td class="num">${esc(String(a.as_of).slice(0,10))}</td><td class="r num">${money(a.total_before)}</td><td class="r num">${money(a.total_after)}</td><td class="r num">${money(a.plan_cost)}</td><td><button type="button" data-open="${a.id}">Open</button></td></tr>`).join('')}</tbody></table>`;
+    document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => ledOpen(+b.dataset.open)));
+  } catch(e){ ledMsg(e.message); }
+}
+async function ledOpen(id){
+  ledMsg('Opening audit #' + id + '…');
+  try { led.open = await ledFetch('/api/ledger?id=' + id); renderLedger(); ledMsg(''); }
+  catch(e){ ledMsg(e.message); }
+}
+function renderLedger(){
+  const d = led.open, a = d.audit, cal = d.calibration;
+  const day = n => { const t = new Date(Math.round(n) * 864e5).toISOString().slice(0,10); return date(t); };
+  const vr = d.value_report;
+  const totLow = vr.reduce((s,v)=>s+v.net_low,0), totHigh = vr.reduce((s,v)=>s+v.net_high,0);
+  $('ledDetail').innerHTML = `
+    <div style="border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px">
+      <h3>Audit #${a.id}${a.customer ? ' · ' + esc(a.customer) : ''} <span class="muted small" style="font-weight:400">as of ${date(String(a.as_of).slice(0,10))} · baseline ${money(a.total_before)} · plan ${money(a.plan_cost)}</span></h3>
+      <div class="tablewrap"><table><thead><tr><th>Site</th><th>Planned date</th><th class="r">No-action slip P20 / P50 / P80</th><th class="r">Baseline exposure</th><th class="r">Actual slip</th><th class="r">Recovery spend</th><th class="r">Net value protected</th></tr></thead><tbody>
+      ${d.site_forecasts.map(s => { const v = vr.find(x => x.site_id === s.site_id);
+        return `<tr><td>${esc(s.name)}</td><td class="num">${date(String(s.milestone_date).slice(0,10))}</td><td class="r num">${Math.round(s.slip_p20)} / ${Math.round(s.slip_p50)} / ${Math.round(s.slip_p80)} d</td><td class="r num">${money(s.expected_exposure)}</td>
+        <td class="r num">${v ? Math.round(v.actual_slip_days) + ' d' : '<span class="muted">not recorded</span>'}</td><td class="r num">${v ? money(v.recovery_spend) : ''}</td><td class="r num">${v ? '<b>' + money(v.net_low) + ' to ' + money(v.net_high) + '</b>' : ''}</td></tr>`; }).join('')}
+      </tbody></table></div>
+      ${vr.length ? `<div class="kpi" style="border:0;padding:0"><div class="v ${totLow > 0 ? 'good' : 'crit'}">${money(totLow)} to ${money(totHigh)}</div><div class="l">Net value protected across ${vr.length} site${vr.length>1?'s':''} with recorded outcomes: a conservative range. The low end assumes each site would only have slipped its no-action P20, the high end its P50.</div></div>` : ''}
+      <div class="muted small">${cal.n ? `Forecast check: <b>${pct(cal.share_inside_80)}</b> of ${cal.n} recorded arrivals landed inside the 80% range (${esc(cal.verdict)}; target 70–90%).` : 'No item arrivals recorded yet.'} ${d.outcomes.length} item and ${d.site_outcomes.length} site outcomes recorded. The latest entry for each item or site counts.</div>
+      <div><b>Record what actually happened</b>
+        <div class="muted small">Item arrivals: <span class="num">item_id,actual_arrival,action_taken</span>. Sites: <span class="num">site_id,actual_milestone_date,recovery_spend_usd</span>. Dates as YYYY-MM-DD. The example files hold made-up outcomes that show the format.</div>
+        <div class="runbar" style="margin-top:8px">
+          <label class="btn" for="ledArr">Item arrivals CSV<input id="ledArr" type="file" accept=".csv,text/csv"></label>
+          <label class="btn" for="ledSites">Site dates CSV<input id="ledSites" type="file" accept=".csv,text/csv"></label>
+          <button type="button" id="ledExample">Use example files</button>
+          <button class="primary" type="button" id="ledRecord">Record outcomes</button>
+          <span class="loading" id="ledFiles"></span>
+        </div>
+      </div>
+    </div>`;
+  const files = {arrivals:'', sites:'', names:[]};
+  const showFiles = () => { $('ledFiles').textContent = files.names.length ? 'Ready: ' + files.names.join(', ') : ''; };
+  const pick = (id, key) => $(id).addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { files[key] = String(rd.result); files.names.push(f.name); showFiles(); }; rd.readAsText(f); });
+  pick('ledArr', 'arrivals'); pick('ledSites', 'sites');
+  $('ledExample').addEventListener('click', async () => {
+    files.arrivals = await (await fetch('/sample/actual_arrivals.csv')).text(); files.sites = await (await fetch('/sample/actual_sites.csv')).text();
+    files.names = ['example arrivals', 'example site dates']; showFiles();
+  });
+  $('ledRecord').addEventListener('click', async () => {
+    if (!files.arrivals && !files.sites){ $('ledFiles').textContent = 'Choose a file first.'; return; }
+    $('ledRecord').disabled = true; $('ledFiles').textContent = 'Recording…';
+    try { led.open = await ledFetch('/api/ledger', {method:'POST', body: JSON.stringify({action:'outcomes', audit_id: a.id, arrivals: files.arrivals, sites: files.sites})}); renderLedger(); ledMsg(`Recorded ${led.open.recorded.items} item and ${led.open.recorded.sites} site outcomes for audit #${a.id}.`); }
+    catch(e){ $('ledFiles').textContent = 'Could not record: ' + e.message; $('ledRecord').disabled = false; }
+  });
+}
+$('ledSave').addEventListener('click', ledSave);
+$('ledRefresh').addEventListener('click', ledList);
+ledInit();
 
 $('asOf').value = SAMPLE_AS_OF;
 $('asOf').addEventListener('change', () => { $('asOf').dataset.touched = '1'; });

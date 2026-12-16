@@ -8,7 +8,7 @@ from pathlib import Path
 import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
-CORE = ["ingest.py", "engine.py", "fixes.py", "rank.py", "records.py", "ledger.py", "backtest.py", "report.py", "cli.py", "template.py", "service.py"]
+CORE = ["ingest.py", "engine.py", "fixes.py", "rank.py", "records.py", "ledger.py", "backtest.py", "report.py", "cli.py", "template.py", "service.py", "store.py"]
 INDUSTRY_WORDS = re.compile(r"transformer|switchgear|chiller|generator|\bUPS\b|data ?cent|energiz|interconnection|\bmw\b|durban|ocean", re.I)
 
 
