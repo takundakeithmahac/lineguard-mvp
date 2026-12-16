@@ -1,4 +1,5 @@
 {
+  "framework": null,
   "functions": {
     "api/audit.py": {
       "includeFiles": "{lineguard/**,templates/**}",
